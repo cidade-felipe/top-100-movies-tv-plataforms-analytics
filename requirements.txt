@@ -1,1 +1,22 @@
 # Adicione aqui as dependências utilizadas neste projeto.
+# Adicione aqui as dependências utilizadas neste projeto.
+# Download do dataset do Kaggle
+kagglehub==1.0.3
+
+# Notebooks e analise de dados
+ipykernel==7.2.0
+pandas==3.0.3
+openpyxl==3.1.5
+plotly==7.0.0
+
+# Validacao da estrutura dos notebooks
+nbformat==5.11.1
+nbclient==0.10.2
+
+# Conversão para markdown
+docling>=2.126,<3.0
+kaleido==1.3.0
+Markdown>=3.7,<4.0
+
+# Configuração de variáveis de ambiente
+python-dotenv>=1.2.3
