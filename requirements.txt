@@ -23,3 +23,5 @@ python-dotenv>=1.2.3
 
 # Importa a biblioteca OpenAI para interagir com a API da OpenAI
 openai
+
+Babel
