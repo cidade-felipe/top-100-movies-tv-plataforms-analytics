@@ -21,7 +21,4 @@ Markdown>=3.7,<4.0
 # Configuração de variáveis de ambiente
 python-dotenv>=1.2.3
 
-# Importa a biblioteca OpenAI para interagir com a API da OpenAI
-openai
-
 Babel
