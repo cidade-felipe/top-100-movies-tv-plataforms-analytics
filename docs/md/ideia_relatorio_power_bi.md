@@ -490,12 +490,36 @@ painéis auxiliares à direita e uma área inferior larga para a tabela Top 20.
 
 #### Visuais
 
-1. **Barras por plataforma:** títulos exclusivos versus multiplataforma.
-2. **Matriz de presença:** título nas linhas, plataforma nas colunas e posição
-   global Pulse como valor; usar ícones ou escala de cor.
-3. **Histograma/faixas:** distribuição das presenças pelas faixas de rank Pulse.
-4. **Tabela Top 20:** título, plataformas, tipo, pontuação, posição Pulse, nota e
-   votos TMDB.
+O título geral da página é **“Competição e alcance entre plataformas”**.
+
+Os quatro cartões do topo podem usar os títulos **“Títulos
+multiplataforma”**, **“Títulos exclusivos”**, **“Média de plataformas por
+título”** e **“Plataformas no contexto”**.
+
+1. **Barras por plataforma — “Onde estão os títulos exclusivos?”**
+
+   - Subtítulo: “Participação de obras exclusivas e multiplataforma”.
+   - Valores: `Titulos Exclusivos` e `Titulos Multiplataforma`.
+   - Categoria: `plataforma`.
+
+2. **Matriz de presença — “Presença dos títulos entre plataformas”**
+
+   - Subtítulo: “Posição Pulse de cada obra por plataforma; menor é melhor”.
+   - Linhas: título em português, com o original como alternativa.
+   - Colunas: `plataforma`.
+   - Valores: posição global Pulse, com escala de cor ou ícones.
+
+3. **Distribuição por faixas — “Alcance das obras no ranking Pulse”**
+
+   - Subtítulo: “Presenças por faixa de posição global”.
+   - Categoria: `FaixaRankPulse`.
+   - Valores: `Presencas no Ranking`.
+
+4. **Tabela — “Top 20 títulos de maior alcance”**
+
+   - Subtítulo: “Obras presentes em mais plataformas e seu desempenho”.
+   - Colunas: título, quantidade de plataformas, tipo, pontuação Pulse, posição
+     Pulse, nota e votos TMDB.
 
 #### Interação
 
@@ -509,13 +533,38 @@ completa. Essa é a razão do `REMOVEFILTERS` nas medidas de alcance.
 
 #### Visuais
 
-1. **Pequenos múltiplos por plataforma:** barras de gênero principal.
-2. **Heatmap plataforma × década:** quantidade de títulos distintos.
-3. **Mapa ou barras por país principal:** usar barras se a comparação exata for
-   prioritária; o mapa é apenas complementar.
-4. **Treemap de idioma original:** participação por idioma.
-5. **Distribuições separadas:** duração de filmes e número de temporadas de
-   séries; não misturar essas métricas no mesmo eixo.
+O título geral da página é **“Perfil editorial dos rankings”**.
+
+1. **Pequenos múltiplos — “Gêneros que definem cada plataforma”**
+
+   - Subtítulo: “Títulos distintos por gênero principal”.
+   - Usar barras por gênero e um painel para cada plataforma.
+
+2. **Heatmap — “Concentração de títulos por década”**
+
+   - Subtítulo: “Distribuição das obras de cada plataforma por período de
+     lançamento”.
+   - Linhas: plataforma; colunas: década; valor: títulos distintos.
+
+3. **Barras ou mapa — “Origem dos conteúdos em destaque”**
+
+   - Subtítulo: “Títulos distintos por país principal”.
+   - Preferir barras quando a comparação exata for prioritária; o mapa é apenas
+     complementar.
+
+4. **Treemap — “Idiomas predominantes no ranking”**
+
+   - Subtítulo: “Participação dos títulos por idioma original”.
+
+5. **Distribuição de filmes — “Duração dos filmes”**
+
+   - Subtítulo: “Distribuição das obras por minutos de duração”.
+
+6. **Distribuição de séries — “Extensão das séries”**
+
+   - Subtítulo: “Distribuição das obras por número de temporadas”.
+
+Não misturar duração de filmes e temporadas de séries no mesmo eixo.
 
 #### Observação
 
@@ -529,14 +578,32 @@ Uma camada de normalização melhorará essa página antes da publicação final
 
 #### Visuais
 
-1. **Dispersão:** X = nota TMDB; Y = pontuação Pulse; tamanho = votos TMDB;
-   cor = plataforma; detalhe = chave do conteúdo.
-2. **Dispersão alternativa:** X = popularidade TMDB; Y = posição Pulse. Inverter
-   visualmente o eixo de posição para que melhores colocações apareçam acima.
-3. **Box plot customizado, se permitido:** distribuição da nota por plataforma
-   e tipo. Sem visual customizado, usar violino/histograma ou pequenos múltiplos.
-4. **Tabela de divergências:** obras com boa nota e baixa relevância Pulse, ou
-   alta relevância e nota abaixo da mediana.
+O título geral da página é **“Qualidade, popularidade e desempenho”**.
+
+1. **Dispersão — “Qualidade TMDB × relevância Pulse”**
+
+   - Subtítulo: “Cada ponto representa uma obra; o tamanho indica votos TMDB”.
+   - Eixo X: nota TMDB; eixo Y: pontuação Pulse; cor: plataforma.
+
+2. **Dispersão — “Popularidade TMDB × posição Pulse”**
+
+   - Subtítulo: “Relação entre interesse no TMDB e posição no ranking”.
+   - Eixo X: popularidade TMDB; eixo Y: posição Pulse.
+   - Inverter visualmente o eixo de posição para que melhores colocações
+     apareçam acima.
+
+3. **Box plot — “Distribuição das notas TMDB”**
+
+   - Subtítulo: “Mediana, dispersão e extremos por plataforma e tipo”.
+   - Se visuais customizados não forem permitidos, usar histogramas ou pequenos
+     múltiplos.
+
+4. **Tabela — “Destaques e divergências”**
+
+   - Subtítulo: “Obras cuja qualidade e relevância apontam em direções
+     diferentes”.
+   - Exibir obras com boa nota e baixa relevância Pulse ou alta relevância e
+     nota abaixo da mediana.
 
 #### Cuidado
 
@@ -546,6 +613,38 @@ Pulse têm escalas e processos de formação diferentes.
 ### Página 5 — Catálogo detalhado
 
 **Pergunta:** quais são os dados completos de uma obra selecionada?
+
+O título geral da página é **“Detalhes do título”**. Como a página funciona por
+drill-through, o título principal pode ser dinâmico e exibir o nome da obra
+selecionada.
+
+#### Títulos dos visuais
+
+1. **Cabeçalho dinâmico — nome da obra**
+
+   - Subtítulo: “Título original, ano e tipo de mídia”.
+
+2. **Cartões — “Posição Pulse”, “Pontuação Pulse”, “Nota TMDB” e
+   “Popularidade TMDB”**
+
+   - Manter os rótulos curtos; a plataforma selecionada deve aparecer no
+     contexto da página ou no tooltip.
+
+3. **Bloco de texto — “Sinopse”**
+
+   - Mostrar o texto completo ou uma versão com rolagem.
+
+4. **Tabela — “Presença por plataforma”**
+
+   - Subtítulo: “Posição e pontuação da obra em cada serviço”.
+
+5. **Bloco de atributos — “Perfil da obra”**
+
+   - Gênero, país, idioma e data de estreia.
+
+6. **Bloco de atributos — “Formato e duração”**
+
+   - Duração em minutos para filmes; temporadas e episódios para séries.
 
 Criar uma página de drill-through por `ChaveConteudo` com:
 

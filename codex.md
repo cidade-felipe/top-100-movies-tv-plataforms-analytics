@@ -158,3 +158,5 @@ em vez de copiá-los.
   com narrativa analítica, páginas, preparação dos dados e medidas DAX.
 - Atualizada a especificação da Página 1 conforme os visuais implementados e
   adicionados os fundos temáticos das Páginas 1 e 2 em `reports/assets/`.
+- Padronizados no plano do relatório os títulos gerais, títulos dos visuais e
+  subtítulos interpretativos das cinco páginas.
