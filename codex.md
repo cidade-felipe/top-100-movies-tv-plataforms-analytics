@@ -50,13 +50,16 @@ Estado verificado em 09/12/2026:
 | `notebooks/preprocessed.ipynb` | Coleta, consolidação e enriquecimento. |
 | `notebooks/to_powerbi.ipynb` | Transformação e exportação para BI. |
 | `reports/pbix/top_100_movies_tv_report.pbix` | Relatório Power BI. |
+| `reports/assets/molde_pagina_1_streaming.png` | Fundo 16:9 da página de panorama executivo. |
+| `reports/assets/molde_pagina_2_competicao_alcance.png` | Fundo 16:9 da página de competição e alcance. |
 | `docs/md/ideia_relatorio_power_bi.md` | Especificação de páginas, KPIs, modelo e medidas DAX para o relatório. |
 | `scripts/criar_estrutura.py` | Gerador interativo de estrutura para novos projetos; não integra o pipeline de dados. |
 | `requirements.txt` | Dependências Python fixadas ou limitadas por versão. |
 | `.env.example` | Nomes das variáveis de ambiente, sem valores reais. |
 
-`reports/assets/`, `reports/pdf/` e `scripts/data/` estão reservados para uso
-futuro e atualmente não contêm arquivos versionados.
+`reports/assets/` contém os fundos visuais do Power BI. `reports/pdf/` e
+`scripts/data/` permanecem reservados para uso futuro e atualmente não contêm
+arquivos versionados.
 
 ## Tecnologias e integrações
 
@@ -153,3 +156,5 @@ em vez de copiá-los.
   artefatos, as decisões observadas e os riscos conhecidos.
 - Adicionada em `docs/md/ideia_relatorio_power_bi.md` uma proposta de relatório
   com narrativa analítica, páginas, preparação dos dados e medidas DAX.
+- Atualizada a especificação da Página 1 conforme os visuais implementados e
+  adicionados os fundos temáticos das Páginas 1 e 2 em `reports/assets/`.

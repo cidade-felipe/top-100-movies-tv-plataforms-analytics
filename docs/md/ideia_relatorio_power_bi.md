@@ -415,6 +415,8 @@ RANKX(
 **Pergunta:** qual é o retrato geral do ranking e onde cada plataforma se
 destaca?
 
+Fundo visual: `reports/assets/molde_pagina_1_streaming.png`.
+
 #### KPIs
 
 - Títulos distintos;
@@ -426,14 +428,53 @@ destaca?
 
 #### Visuais
 
-1. **Cartão narrativo:** `Titulo de Maior Destaque`, acompanhado de melhor
-   posição e pontuação Pulse.
-2. **Gráfico de pontos por plataforma:** eixo X = pontuação Pulse mediana;
-   tamanho = presenças no Top 100 Pulse; legenda = plataforma.
-3. **Matriz plataforma × tipo:** pontuação Pulse média, posição Pulse mediana e
-   nota TMDB ponderada, com formatação condicional.
-4. **Barras 100% empilhadas:** composição filme/série por faixa de rank Pulse.
-5. **Barras horizontais:** títulos exclusivos e multiplataforma por plataforma.
+Os visuais abaixo correspondem à versão atual da página. Os títulos técnicos
+automáticos do Power BI devem ser substituídos pelos títulos e subtítulos
+indicados.
+
+1. **Matriz ranqueada — “Ranking de desempenho das plataformas”**
+
+   - Linhas: `plataforma`.
+   - Valores: `Posicao Pulse Mediana`, `Percentual no Top 100 Pulse` e
+     `Pontuacao Pulse Media`.
+   - Ordenação: posição Pulse mediana crescente, pois valores menores indicam
+     melhor colocação.
+   - Formatação condicional: posição em escala verde–amarelo–vermelho, com o
+     verde no menor valor; percentual no Top 100 e pontuação média com barras de
+     dados ou escala de cor, mantendo os números visíveis.
+   - Subtítulo: “Posição mediana, presença no Top 100 e pontuação Pulse”.
+
+   Essa matriz substitui o gráfico de bolhas que usava posição Pulse mediana no
+   eixo X. A presença de uma plataforma muito distante das demais comprimia a
+   escala e dificultava comparar plataformas com resultados próximos.
+
+2. **Dispersão — “Qualidade TMDB × desempenho Pulse”**
+
+   - Eixo X: `Nota TMDB Ponderada por Votos`.
+   - Eixo Y: `Pontuacao Pulse Media`.
+   - Tamanho: `Percentual no Top 100 Pulse`.
+   - Legenda: `plataforma`.
+   - Pequenos múltiplos: `tipo_midia`, formando os painéis “Filmes” e “Séries”.
+   - Tooltip: posição Pulse mediana, títulos distintos e títulos
+     multiplataforma.
+   - Subtítulo: “Tamanho da bolha representa a presença no Top 100”.
+
+3. **Colunas 100% empilhadas — “Composição por faixa do ranking Pulse”**
+
+   - Eixo X: `FaixaRankPulse`, ordenada pela coluna numérica auxiliar.
+   - Eixo Y/valores: `Presencas no Ranking`.
+   - Legenda: `tipo_midia` (`filme` e `série`).
+   - Rótulos: percentual de cada tipo dentro da faixa.
+   - Subtítulo: “Participação de filmes e séries”.
+
+4. **Barras 100% empilhadas — “Exclusividade por plataforma”**
+
+   - Eixo Y: `plataforma`.
+   - Valores: `Titulos Exclusivos` e `Titulos Multiplataforma`.
+   - Rótulos: percentuais dentro de cada plataforma.
+   - Subtítulo: “Participação de títulos exclusivos e multiplataforma”.
+
+O título geral da página é **“Panorama competitivo do streaming”**.
 
 #### Segmentadores
 
@@ -442,6 +483,10 @@ Plataforma, tipo de mídia, gênero principal e década.
 ### Página 2 — Competição e alcance
 
 **Pergunta:** quais obras atravessam plataformas e quais ajudam a diferenciá-las?
+
+Fundo visual: `reports/assets/molde_pagina_2_competicao_alcance.png`. O molde
+reserva quatro cartões no topo, um painel amplo para a matriz de presença, dois
+painéis auxiliares à direita e uma área inferior larga para a tabela Top 20.
 
 #### Visuais
 
