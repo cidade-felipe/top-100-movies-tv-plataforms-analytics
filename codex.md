@@ -50,6 +50,7 @@ Estado verificado em 09/12/2026:
 | `notebooks/preprocessed.ipynb` | Coleta, consolidação e enriquecimento. |
 | `notebooks/to_powerbi.ipynb` | Transformação e exportação para BI. |
 | `reports/pbix/top_100_movies_tv_report.pbix` | Relatório Power BI. |
+| `docs/md/ideia_relatorio_power_bi.md` | Especificação de páginas, KPIs, modelo e medidas DAX para o relatório. |
 | `scripts/criar_estrutura.py` | Gerador interativo de estrutura para novos projetos; não integra o pipeline de dados. |
 | `requirements.txt` | Dependências Python fixadas ou limitadas por versão. |
 | `.env.example` | Nomes das variáveis de ambiente, sem valores reais. |
@@ -150,3 +151,5 @@ em vez de copiá-los.
   dados versionados, dependências e histórico Git.
 - Documentados o pipeline, os comandos de ambiente, as integrações, os
   artefatos, as decisões observadas e os riscos conhecidos.
+- Adicionada em `docs/md/ideia_relatorio_power_bi.md` uma proposta de relatório
+  com narrativa analítica, páginas, preparação dos dados e medidas DAX.
