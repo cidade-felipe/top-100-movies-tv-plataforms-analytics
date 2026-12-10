@@ -484,9 +484,10 @@ Plataforma, tipo de mídia, gênero principal e década.
 
 **Pergunta:** quais obras atravessam plataformas e quais ajudam a diferenciá-las?
 
-Fundo visual: `reports/assets/molde_pagina_2_competicao_alcance.png`. O molde
-reserva quatro cartões no topo, um painel amplo para a matriz de presença, dois
-painéis auxiliares à direita e uma área inferior larga para a tabela Top 20.
+Fundo visual: `reports/assets/molde_pagina_2_competicao_alcance_v3.png`. O molde
+reserva quatro cartões no topo e, abaixo, uma grade 2×2 com os quatro painéis de
+visuais na mesma altura. A coluna esquerda é mais larga para acomodar a matriz
+de presença e a tabela Top 20.
 
 #### Visuais
 
