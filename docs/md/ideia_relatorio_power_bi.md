@@ -531,6 +531,10 @@ completa. Essa é a razão do `REMOVEFILTERS` nas medidas de alcance.
 
 **Pergunta:** que características editoriais predominam em cada ranking?
 
+Fundo visual: `reports/assets/molde_pagina_3_perfil_editorial_v2.png`. A grade
+usa dois painéis superiores e dois inferiores, todos com espaço suficiente para
+títulos, subtítulos, legendas e rótulos.
+
 #### Visuais
 
 O título geral da página é **“Perfil editorial dos rankings”**.
@@ -539,32 +543,36 @@ O título geral da página é **“Perfil editorial dos rankings”**.
 
    - Subtítulo: “Títulos distintos por gênero principal”.
    - Usar barras por gênero e um painel para cada plataforma.
+   - Posição: painel superior direito.
 
 2. **Heatmap — “Concentração de títulos por década”**
 
    - Subtítulo: “Distribuição das obras de cada plataforma por período de
      lançamento”.
    - Linhas: plataforma; colunas: década; valor: títulos distintos.
+   - Posição: painel superior esquerdo.
 
-3. **Barras ou mapa — “Origem dos conteúdos em destaque”**
+3. **Mapa — “Origem dos conteúdos em destaque”**
 
    - Subtítulo: “Títulos distintos por país principal”.
-   - Preferir barras quando a comparação exata for prioritária; o mapa é apenas
-     complementar.
+   - Localização: `pais_principal`.
+   - Tamanho das bolhas: `Titulos Distintos`.
+   - Usar o filtro de plataforma para comparar a origem dos catálogos sem
+     sobrepor seis séries geográficas no mesmo mapa.
+   - Posição: painel inferior esquerdo, mais largo para preservar a geografia.
 
 4. **Treemap — “Idiomas predominantes no ranking”**
 
    - Subtítulo: “Participação dos títulos por idioma original”.
+   - Grupo: `idioma_original`.
+   - Valores: `Titulos Distintos`.
+   - Mostrar os idiomas principais e agrupar participações residuais como
+     “Outros”, se necessário.
+   - Posição: painel inferior direito.
 
-5. **Distribuição de filmes — “Duração dos filmes”**
-
-   - Subtítulo: “Distribuição das obras por minutos de duração”.
-
-6. **Distribuição de séries — “Extensão das séries”**
-
-   - Subtítulo: “Distribuição das obras por número de temporadas”.
-
-Não misturar duração de filmes e temporadas de séries no mesmo eixo.
+As distribuições de duração dos filmes e temporadas das séries ficam fora desta
+página. Embora sejam válidas, ampliariam o escopo e exigiriam painéis pequenos;
+podem ser retomadas em uma página específica de formato e duração.
 
 #### Observação
 
