@@ -531,9 +531,9 @@ completa. Essa é a razão do `REMOVEFILTERS` nas medidas de alcance.
 
 **Pergunta:** que características editoriais predominam em cada ranking?
 
-Fundo visual: `reports/assets/molde_pagina_3_perfil_editorial_v2.png`. A grade
-usa dois painéis superiores e dois inferiores, todos com espaço suficiente para
-títulos, subtítulos, legendas e rótulos.
+Fundo visual: `reports/assets/molde_pagina_3_perfil_editorial_v3.png`. A grade
+usa dois painéis superiores e dois inferiores com a mesma altura, todos com
+espaço suficiente para títulos, subtítulos, legendas e rótulos.
 
 #### Visuais
 

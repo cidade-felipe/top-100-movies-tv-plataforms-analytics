@@ -52,7 +52,7 @@ Estado verificado em 09/12/2026:
 | `reports/pbix/top_100_movies_tv_report.pbix` | Relatório Power BI. |
 | `reports/assets/molde_pagina_1_streaming.png` | Fundo 16:9 da página de panorama executivo. |
 | `reports/assets/molde_pagina_2_competicao_alcance_v2.png` | Fundo 16:9 da página de competição e alcance. |
-| `reports/assets/molde_pagina_3_perfil_editorial_v2.png` | Fundo 16:9 da página de perfil editorial, com quatro painéis. |
+| `reports/assets/molde_pagina_3_perfil_editorial_v3.png` | Fundo 16:9 da página de perfil editorial, com quatro painéis de mesma altura. |
 | `docs/md/ideia_relatorio_power_bi.md` | Especificação de páginas, KPIs, modelo e medidas DAX para o relatório. |
 | `scripts/criar_estrutura.py` | Gerador interativo de estrutura para novos projetos; não integra o pipeline de dados. |
 | `requirements.txt` | Dependências Python fixadas ou limitadas por versão. |
@@ -165,4 +165,5 @@ em vez de copiá-los.
 ### 10/12/2026
 
 - Reduzida a Página 3 para quatro visuais legíveis: décadas, gêneros, mapa de
-  países e idiomas; adicionado o fundo `molde_pagina_3_perfil_editorial_v2.png`.
+  países e idiomas; o fundo `molde_pagina_3_perfil_editorial_v3.png` usa quatro
+  painéis de mesma altura.
