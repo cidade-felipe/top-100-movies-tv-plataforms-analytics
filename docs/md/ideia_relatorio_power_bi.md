@@ -585,6 +585,10 @@ Uma camada de normalização melhorará essa página antes da publicação final
 
 **Pergunta:** relevância no Pulse acompanha avaliação e engajamento no TMDB?
 
+Fundo visual: `reports/assets/molde_pagina_4_qualidade_desempenho.png`. A grade
+possui quatro painéis de mesma altura: duas dispersões iguais na linha superior,
+distribuição de notas embaixo à esquerda e tabela ampla embaixo à direita.
+
 #### Visuais
 
 O título geral da página é **“Qualidade, popularidade e desempenho”**.
@@ -593,6 +597,7 @@ O título geral da página é **“Qualidade, popularidade e desempenho”**.
 
    - Subtítulo: “Cada ponto representa uma obra; o tamanho indica votos TMDB”.
    - Eixo X: nota TMDB; eixo Y: pontuação Pulse; cor: plataforma.
+   - Posição: painel superior esquerdo.
 
 2. **Dispersão — “Popularidade TMDB × posição Pulse”**
 
@@ -600,12 +605,14 @@ O título geral da página é **“Qualidade, popularidade e desempenho”**.
    - Eixo X: popularidade TMDB; eixo Y: posição Pulse.
    - Inverter visualmente o eixo de posição para que melhores colocações
      apareçam acima.
+   - Posição: painel superior direito.
 
 3. **Box plot — “Distribuição das notas TMDB”**
 
    - Subtítulo: “Mediana, dispersão e extremos por plataforma e tipo”.
    - Se visuais customizados não forem permitidos, usar histogramas ou pequenos
      múltiplos.
+   - Posição: painel inferior esquerdo.
 
 4. **Tabela — “Destaques e divergências”**
 
@@ -613,6 +620,7 @@ O título geral da página é **“Qualidade, popularidade e desempenho”**.
      diferentes”.
    - Exibir obras com boa nota e baixa relevância Pulse ou alta relevância e
      nota abaixo da mediana.
+   - Posição: painel inferior direito, mais largo para comportar as colunas.
 
 #### Cuidado
 
