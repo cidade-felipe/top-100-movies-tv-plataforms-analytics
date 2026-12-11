@@ -9,12 +9,14 @@ tabulares preparados para consumo analítico.
 
 Plataformas cobertas: Apple TV, Disney+, HBO Max, Hulu, Netflix e Prime Video.
 
-Estado verificado em 09/12/2026:
+Estado verificado em 11/12/2026:
 
 - os seis arquivos brutos registram a data de 26/11/2026 e possuem 200 linhas
   cada;
 - a base consolidada e as saídas do Power BI possuem 1.200 registros;
 - os dois notebooks estão versionados com execuções salvas e sem erros salvos;
+- a saída do Power BI inclui países em português e inglês, além do país
+  principal em ambos os idiomas;
 - há um relatório Power BI em `reports/pbix/top_100_movies_tv_report.pbix`;
 - não há suíte de testes automatizados nem pipeline de CI no repositório.
 
@@ -27,14 +29,17 @@ Estado verificado em 09/12/2026:
    enriquecimento principal da base consolidada é feito pela API do TMDB.
 4. As respostas do TMDB são mantidas em cache apenas na memória do kernel. IDs
    repetidos entre plataformas resultam em uma única consulta por obra e tipo.
-5. Existe um complemento manual pontual para a obra `Lanterns`, aplicado apenas
-   a campos vazios. Essa exceção e sua fonte devem ser auditadas se os dados
-   forem atualizados.
-6. O resultado enriquecido é salvo em
+5. Os países retornados em português são convertidos para uma lista em inglês
+   com `pycountry`, catálogos `gettext` e `googletrans`, gerando `paises_en`.
+6. Existe um complemento manual pontual para a obra `Lanterns`, localizada pelo
+   `tmdb_id` 342122 e preenchida apenas nos campos vazios. Essa exceção e sua
+   fonte devem ser auditadas se os dados forem atualizados.
+7. O resultado enriquecido é salvo em
    `data/processed/df_enriquecido.csv`.
-7. `notebooks/to_powerbi.ipynb` ajusta datas, números, listas e colunas, cria
-   país e gênero principais e exporta `df_powerbi.csv` e `df_powerbi.xlsx`.
-8. O arquivo PBIX consome os dados preparados; sua edição e validação são feitas
+8. `notebooks/to_powerbi.ipynb` ajusta datas, números, listas e colunas, cria
+   `pais_principal`, `pais_principal_en` e `genero_principal`, e exporta
+   `df_powerbi.csv` e `df_powerbi.xlsx`.
+9. O arquivo PBIX consome os dados preparados; sua edição e validação são feitas
    no Power BI Desktop.
 
 ## Estrutura e arquivos principais
@@ -54,6 +59,7 @@ Estado verificado em 09/12/2026:
 | `reports/assets/molde_pagina_2_competicao_alcance_v3.png` | Fundo 16:9 da página de competição e alcance, com quatro painéis de mesma altura. |
 | `reports/assets/molde_pagina_3_perfil_editorial_v3.png` | Fundo 16:9 da página de perfil editorial, com quatro painéis de mesma altura. |
 | `reports/assets/molde_pagina_4_qualidade_desempenho.png` | Fundo 16:9 da página de qualidade, popularidade e desempenho. |
+| `reports/assets/molde_pagina_5_catalogo_detalhado.png` | Fundo 16:9 da página de drill-through com os detalhes de uma obra. |
 | `docs/md/ideia_relatorio_power_bi.md` | Especificação de páginas, KPIs, modelo e medidas DAX para o relatório. |
 | `scripts/criar_estrutura.py` | Gerador interativo de estrutura para novos projetos; não integra o pipeline de dados. |
 | `requirements.txt` | Dependências Python fixadas ou limitadas por versão. |
@@ -70,6 +76,8 @@ arquivos versionados.
 - KaggleHub para obtenção dos datasets W2TCH Pulse;
 - Requests, OMDb e TMDB para consultas externas;
 - Babel para traduzir nomes de idiomas e países;
+- PyCountry, catálogos Gettext e Googletrans para gerar nomes de países em
+  inglês;
 - OpenPyXL para exportação XLSX;
 - Power BI Desktop para o relatório final.
 
@@ -123,6 +131,8 @@ em vez de copiá-los.
 - Filmes e séries são representados em português como `filme` e `série`.
 - Países, idiomas e títulos enriquecidos priorizam a localização `pt-BR` do
   TMDB/Babel.
+- `paises_en` e `pais_principal_en` preservam nomes em inglês para geocodificação
+  e visuais de mapa, sem substituir os campos em português.
 - O merge do enriquecimento usa a chave composta `tmdb_id` + `tipo_midia` e
   valida a cardinalidade `many_to_one`.
 - O CSV para Power BI usa vírgula decimal armazenada como texto em campos
@@ -139,8 +149,8 @@ em vez de copiá-los.
 - A cobertura depende da presença e validade dos IDs IMDb/TMDB e da resposta
   das APIs externas.
 - O cache das APIs não persiste entre reinicializações do kernel.
-- O uso de `eval` para converter listas em `to_powerbi.ipynb` pressupõe entrada
-  confiável. Preferir `ast.literal_eval` em uma revisão futura.
+- A tradução de países usa um serviço externo e execução assíncrona no Jupyter;
+  indisponibilidade, bloqueio ou mudança do serviço pode impedir a regeneração.
 - O complemento manual de `Lanterns` mistura dados externos ao fluxo automático
   e precisa manter fonte e critérios verificáveis.
 - Não há validações automatizadas de esquema, contagem, duplicidade, nulidade ou
@@ -175,3 +185,10 @@ em vez de copiá-los.
 
 - Adicionado o fundo da Página 4, com duas dispersões, distribuição de notas e
   tabela de divergências em quatro painéis de mesma altura.
+- Atualizados os notebooks e artefatos processados para gerar nomes de países em
+  inglês, incluindo `paises_en` e `pais_principal_en`, e corrigido o complemento
+  manual de `Lanterns` para usar o `tmdb_id`.
+- Corrigido o nome da dependência `googletrans` e substituído `eval` por
+  `ast.literal_eval` na conversão segura das listas exportadas.
+- Adicionado o fundo da Página 5, organizado para título dinâmico, quatro KPIs,
+  sinopse, atributos e presença da obra por plataforma.

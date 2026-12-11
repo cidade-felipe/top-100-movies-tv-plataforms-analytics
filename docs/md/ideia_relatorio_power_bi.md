@@ -631,6 +631,10 @@ Pulse têm escalas e processos de formação diferentes.
 
 **Pergunta:** quais são os dados completos de uma obra selecionada?
 
+Fundo visual: `reports/assets/molde_pagina_5_catalogo_detalhado.png`. A página
+reserva uma faixa para o cabeçalho dinâmico, quatro cartões iguais, uma área
+ampla de sinopse, dois blocos de atributos e uma tabela horizontal na base.
+
 O título geral da página é **“Detalhes do título”**. Como a página funciona por
 drill-through, o título principal pode ser dinâmico e exibir o nome da obra
 selecionada.
@@ -640,28 +644,34 @@ selecionada.
 1. **Cabeçalho dinâmico — nome da obra**
 
    - Subtítulo: “Título original, ano e tipo de mídia”.
+   - Posição: primeira faixa branca abaixo do cabeçalho da página.
 
 2. **Cartões — “Posição Pulse”, “Pontuação Pulse”, “Nota TMDB” e
    “Popularidade TMDB”**
 
    - Manter os rótulos curtos; a plataforma selecionada deve aparecer no
      contexto da página ou no tooltip.
+   - Posição: quatro cartões iguais na segunda faixa.
 
 3. **Bloco de texto — “Sinopse”**
 
    - Mostrar o texto completo ou uma versão com rolagem.
+   - Posição: painel central esquerdo, o maior da página.
 
 4. **Tabela — “Presença por plataforma”**
 
    - Subtítulo: “Posição e pontuação da obra em cada serviço”.
+   - Posição: painel horizontal na base.
 
 5. **Bloco de atributos — “Perfil da obra”**
 
    - Gênero, país, idioma e data de estreia.
+   - Posição: painel central direito superior.
 
 6. **Bloco de atributos — “Formato e duração”**
 
    - Duração em minutos para filmes; temporadas e episódios para séries.
+   - Posição: painel central direito inferior.
 
 Criar uma página de drill-through por `ChaveConteudo` com:
 
@@ -674,7 +684,8 @@ Criar uma página de drill-through por `ChaveConteudo` com:
 - data de estreia.
 
 Adicionar botão de retorno e uma tabela compacta quando a obra aparecer em mais
-de uma plataforma.
+de uma plataforma. O botão pode ser sobreposto ao ícone de navegação no canto
+inferior direito do fundo.
 
 ## 7. Navegação, filtros e tooltips
 

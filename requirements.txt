@@ -31,4 +31,4 @@ python-dotenv>=1.2.3
 
 # --- Traduzir os países em português para o inglês ---
 pycountry==26.2.16
-goolgetrans==4.0.2
+googletrans==4.0.2
